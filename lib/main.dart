@@ -258,7 +258,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 color: Colors.blue, size: 24),
                             SizedBox(width: 8),
                             Text(
-                              "Professional Summary",
+                              "Introduction",
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
