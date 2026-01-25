@@ -18,7 +18,6 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      debugShowCheckedModeBanner: false,
       home: const MyCVPage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -34,18 +33,97 @@ class MyCVPage extends StatefulWidget {
 }
 
 class _MyCVPageState extends State<MyCVPage> {
-  final phoeurnsithuon = AssetImage("PhoeurnSithuon_photo.png");
+  final phoeurnsithuon = AssetImage("assets/PhoeurnSithuon_photo.png");
 
-  // Keys for different sections (for navigation)
+  // Keys for different sections
   final GlobalKey _myInformationKey = GlobalKey();
   final GlobalKey _myEducationKey = GlobalKey();
   final GlobalKey _myPublicationKey = GlobalKey();
   final GlobalKey _myDissertationKey = GlobalKey();
   final GlobalKey _mySkillKey = GlobalKey();
   final GlobalKey _myExperienceKey = GlobalKey();
-  final GlobalKey _myIntroductionKey = GlobalKey(); // Added for introduction
-  // final GlobalKey _otherCertificateKey = GlobalKey();
   final GlobalKey _myMessageKey = GlobalKey();
+
+  // Check if screen is mobile (width < 600px)
+  bool get isMobile {
+    final data = MediaQueryData.fromView(WidgetsBinding.instance.window);
+    return data.size.width < 600;
+  }
+
+  // Helper for mobile info rows
+  Widget _buildMobileInfoRow(IconData icon, String label, String value) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20),
+          SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Helper for desktop table rows
+  Widget _buildDesktopTableRow(IconData icon, String label, String value) {
+    return Table(
+      border: TableBorder.all(),
+      children: [
+        TableRow(
+          children: [
+            Padding(
+              padding: EdgeInsets.all(12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon),
+                  SizedBox(width: 8),
+                  Text(label, style: TextStyle(fontWeight: FontWeight.bold)),
+                ],
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.all(12),
+              child: Center(
+                child:
+                    Text(value, style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  // Helper for responsive text size
+  double _getResponsiveFontSize(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+    if (width < 400) return 12;
+    if (width < 600) return 14;
+    return 16;
+  }
 
   // Function to scroll to a section
   void _scrollToSection(GlobalKey key) {
@@ -72,11 +150,10 @@ class _MyCVPageState extends State<MyCVPage> {
                 color: const Color.fromARGB(255, 97, 114, 76),
               ),
               child: Column(
-                // mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CircleAvatar(
-                    radius: 30,
+                    radius: isMobile ? 25 : 30,
                     backgroundImage: phoeurnsithuon,
                   ),
                   SizedBox(height: 10),
@@ -84,7 +161,7 @@ class _MyCVPageState extends State<MyCVPage> {
                     "Phoeurn Sithuon",
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: isMobile ? 16 : 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -92,27 +169,18 @@ class _MyCVPageState extends State<MyCVPage> {
                     "Telecommunication Engineer",
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 14,
+                      fontSize: isMobile ? 12 : 14,
                     ),
                   ),
                 ],
               ),
             ),
-            // Navigation items like in  image
-            // Add Introduction to drawer navigation
-            ListTile(
-              title: Text("Introduction"),
-              leading: Icon(Icons.person),
-              onTap: () {
-                Navigator.pop(context); // Close drawer
-                _scrollToSection(_myIntroductionKey);
-              },
-            ),
+            // Navigation items
             ListTile(
               title: Text("My information"),
               leading: Icon(Icons.info),
               onTap: () {
-                Navigator.pop(context); // Close drawer
+                Navigator.pop(context);
                 _scrollToSection(_myInformationKey);
               },
             ),
@@ -156,17 +224,7 @@ class _MyCVPageState extends State<MyCVPage> {
                 _scrollToSection(_myExperienceKey);
               },
             ),
-            // ListTile(
-            //   title: Text("Other certificate"),
-            //   leading: Icon(Icons.card_membership),
-            //   onTap: () {
-            //     Navigator.pop(context);
-            //     _scrollToSection(_otherCertificateKey);
-            //   },
-            // ),
-
             Divider(),
-            // Your original drawer items
             ListTile(
               title: Text("My social links"),
               leading: Icon(Icons.link),
@@ -180,291 +238,116 @@ class _MyCVPageState extends State<MyCVPage> {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(16.0),
+          padding: EdgeInsets.all(isMobile ? 8.0 : 16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // INTRODUCTION SECTION WITH TITLE
+              // Introduction
               Container(
-                key: _myIntroductionKey, // Key for navigation
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Section header
-                    Row(
-                      children: [
-                        Icon(Icons.person, color: Colors.blue),
-                        SizedBox(width: 8),
-                        Text(
-                          "Introduction",
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.blue,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 15),
-
-                    // Introduction content
-                    Container(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        "Currently studying 4th year in department of Telecommunication"
-                        " and Network Engineering at Institute of Technology of Cambodia."
-                        " Experienced in font_end and back_end development using javafx framework"
-                        " and java programming language, Mobile Application development by using Flutter. "
-                        "Skilled in building responsive and user-friendly mobile applications."
-                        " Strong problem-solving abilities and a passion for learning new technologies.",
-                        style: TextStyle(fontSize: 16),
-                      ),
-                    ),
-                    SizedBox(height: 30),
-                  ],
+                alignment: Alignment.centerRight,
+                child: Text(
+                  "Currently studying 4th year in department of Telecommunication"
+                  " and Network Engineering at Institute of Technology of Cambodia."
+                  " Experienced in font_end and back_end development using javafx framework"
+                  " and java programming language, Mobile Application development by using Flutter. "
+                  "Skilled in building responsive and user-friendly mobile applications."
+                  " Strong problem-solving abilities and a passion for learning new technologies.",
+                  style: TextStyle(fontSize: _getResponsiveFontSize(context)),
+                  textAlign: TextAlign.justify,
                 ),
               ),
+              SizedBox(height: isMobile ? 16 : 20),
 
               // MY INFORMATION SECTION
-
               Container(
-                key: _myInformationKey, // Key for navigation
+                key: _myInformationKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Section header
                     Row(
                       children: [
-                        Icon(Icons.info, color: Colors.blue),
+                        Icon(Icons.info,
+                            color: Colors.blue, size: isMobile ? 20 : 24),
                         SizedBox(width: 8),
                         Text(
                           "My information",
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: isMobile ? 18 : 24,
                             fontWeight: FontWeight.bold,
                             color: Colors.blue,
                           ),
                         ),
                       ],
                     ),
-
                     SizedBox(height: 10),
 
-                    // Profile photo table
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(children: [
-                          Padding(
-                            padding: EdgeInsets.all(8),
-                            child: Image(
-                              image: phoeurnsithuon,
-                              width: 150,
-                              height: 150,
-                            ),
+                    // Profile photo
+                    Center(
+                      child: Container(
+                        width: isMobile ? 120 : 150,
+                        height: isMobile ? 120 : 150,
+                        decoration: BoxDecoration(
+                          border: Border.all(),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image(
+                            image: phoeurnsithuon,
+                            fit: BoxFit.cover,
                           ),
-                        ]),
-                      ],
+                        ),
+                      ),
                     ),
+                    SizedBox(height: 16),
 
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Padding(
-                                    padding: EdgeInsets.all(8),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.person),
-                                        SizedBox(width: 4),
-                                        Text("Name : ",
-                                            style: TextStyle(
-                                                fontWeight: FontWeight.bold)),
-                                      ],
-                                    )),
-                              ],
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 4),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("Phoeurn Sithuon",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Padding(
-                                    padding: EdgeInsets.all(8),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.cake),
-                                        SizedBox(width: 4),
-                                        Text("Date of Birth : ",
-                                            style: TextStyle(
-                                                fontWeight: FontWeight.bold)),
-                                      ],
-                                    )),
-                              ],
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 4),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("**/**/2004",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Padding(
-                                    padding: EdgeInsets.all(8),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.location_city),
-                                        SizedBox(width: 4),
-                                        Text("Address : ",
-                                            style: TextStyle(
-                                                fontWeight: FontWeight.bold)),
-                                      ],
-                                    )),
-                              ],
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 4),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("7 Maraka,Phnom Penh, Cambodia",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Padding(
-                                    padding: EdgeInsets.all(8),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Icon(Icons.phone),
-                                        SizedBox(width: 4),
-                                        Text("Phone Number : ",
-                                            style: TextStyle(
-                                                fontWeight: FontWeight.bold)),
-                                      ],
-                                    )),
-                              ],
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 4),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text("+855 88 31 52 641",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.all(8),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.email),
-                                  SizedBox(width: 4),
-                                  Text("Email : ",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.all(8),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.check_circle, color: Colors.green),
-                                  SizedBox(width: 8),
-                                  Text("sithuonphoeurn@gmail.com",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                    // Responsive info rows
+                    if (isMobile)
+                      Column(
+                        children: [
+                          _buildMobileInfoRow(
+                              Icons.person, "Name", "Phoeurn Sithuon"),
+                          Divider(),
+                          _buildMobileInfoRow(
+                              Icons.cake, "Date of Birth", "**/**/2004"),
+                          Divider(),
+                          _buildMobileInfoRow(Icons.location_city, "Address",
+                              "7 Maraka, Phnom Penh, Cambodia"),
+                          Divider(),
+                          _buildMobileInfoRow(
+                              Icons.phone, "Phone", "+855 88 31 52 641"),
+                          Divider(),
+                          _buildMobileInfoRow(
+                              Icons.email, "Email", "sithuonphoeurn@gmail.com"),
+                        ],
+                      )
+                    else
+                      Column(
+                        children: [
+                          _buildDesktopTableRow(
+                              Icons.person, "Name : ", "Phoeurn Sithuon"),
+                          SizedBox(height: 8),
+                          _buildDesktopTableRow(
+                              Icons.cake, "Date of Birth : ", "**/**/2004"),
+                          SizedBox(height: 8),
+                          _buildDesktopTableRow(Icons.location_city,
+                              "Address : ", "7 Maraka, Phnom Penh, Cambodia"),
+                          SizedBox(height: 8),
+                          _buildDesktopTableRow(Icons.phone, "Phone Number : ",
+                              "+855 88 31 52 641"),
+                          SizedBox(height: 8),
+                          _buildDesktopTableRow(Icons.email, "Email : ",
+                              "sithuonphoeurn@gmail.com"),
+                        ],
+                      ),
+
                     SizedBox(height: 40),
                   ],
                 ),
               ),
 
               // MY EDUCATION SECTION
-
               Container(
                 key: _myEducationKey,
                 child: Column(
@@ -472,51 +355,81 @@ class _MyCVPageState extends State<MyCVPage> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.school, color: Colors.blue),
+                        Icon(Icons.school,
+                            color: Colors.blue, size: isMobile ? 20 : 24),
                         SizedBox(width: 8),
                         Text(
                           "My education",
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: isMobile ? 18 : 24,
                             fontWeight: FontWeight.bold,
                             color: Colors.blue,
                           ),
                         ),
                       ],
                     ),
-
                     SizedBox(height: 20),
 
                     // Education item 1
                     Card(
                       elevation: 3,
+                      margin: EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: isMobile ? 0 : 0,
+                      ),
                       child: Padding(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.all(isMobile ? 12 : 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Institute of Technology of Cambodia (ITC)",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
+                            if (isMobile)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Institute of Technology of Cambodia (ITC)",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  "2022 - Present",
-                                  style: TextStyle(
-                                    color: Colors.blue,
-                                    fontWeight: FontWeight.bold,
+                                  SizedBox(height: 4),
+                                  Text(
+                                    "2022 - Present",
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
+                                ],
+                              )
+                            else
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Institute of Technology of Cambodia (ITC)",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  Text(
+                                    "2022 - Present",
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             SizedBox(height: 8),
                             Text(
-                                "Bachelor of Engineering in Telecommunication and Network Engineering"),
+                              "Bachelor of Engineering in Telecommunication and Network Engineering",
+                              style: TextStyle(fontSize: isMobile ? 13 : 14),
+                            ),
                           ],
                         ),
                       ),
@@ -526,78 +439,139 @@ class _MyCVPageState extends State<MyCVPage> {
                     // Education item 2
                     Card(
                       elevation: 3,
+                      margin: EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: isMobile ? 0 : 0,
+                      ),
                       child: Padding(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.all(isMobile ? 12 : 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Youth Ability and Skill Development Training Center",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
+                            if (isMobile)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Youth Ability and Skill Development Training Center",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  "01/09-01/12/23",
-                                  style: TextStyle(
-                                    color: Colors.blue,
-                                    fontWeight: FontWeight.bold,
+                                  SizedBox(height: 4),
+                                  Text(
+                                    "01/09-01/12/23",
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
+                                ],
+                              )
+                            else
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Youth Ability and Skill Development Training Center",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  Text(
+                                    "01/09-01/12/23",
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             SizedBox(height: 8),
                             Text(
-                                "Graphic Designer ==> (Photoshop, Illustrator tools training)"),
+                              "Graphic Designer ==> (Photoshop, Illustrator tools training)",
+                              style: TextStyle(fontSize: isMobile ? 13 : 14),
+                            ),
                           ],
                         ),
                       ),
                     ),
+                    SizedBox(height: 10),
+
+                    // Education item 3
+                    Card(
+                      elevation: 3,
+                      margin: EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: isMobile ? 0 : 0,
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.all(isMobile ? 12 : 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (isMobile)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Komrieng High School",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  SizedBox(height: 4),
+                                  Text(
+                                    "2019 - 2022",
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                ],
+                              )
+                            else
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Komrieng High School",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  Text(
+                                    "2019 - 2022",
+                                    style: TextStyle(
+                                      color: Colors.blue,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            SizedBox(height: 8),
+                            Text(
+                              "General Knowledge, Science, Mathematics, ICT",
+                              style: TextStyle(fontSize: isMobile ? 13 : 14),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 40),
                   ],
                 ),
               ),
-              SizedBox(height: 10),
-
-              Card(
-                elevation: 3,
-                child: Padding(
-                  padding: EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Komrieng High School",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
-                          Text(
-                            "2019 - 2022",
-                            style: TextStyle(
-                              color: Colors.blue,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 8),
-                      Text("General Knowledge, Science, Mathematics, ICT"),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(height: 40),
 
               // MY SKILL SECTION
-
               Container(
                 key: _mySkillKey,
                 child: Column(
@@ -605,12 +579,13 @@ class _MyCVPageState extends State<MyCVPage> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.code, color: Colors.blue),
+                        Icon(Icons.code,
+                            color: Colors.blue, size: isMobile ? 20 : 24),
                         SizedBox(width: 8),
                         Text(
                           "My skill",
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: isMobile ? 18 : 24,
                             fontWeight: FontWeight.bold,
                             color: Colors.blue,
                           ),
@@ -618,96 +593,151 @@ class _MyCVPageState extends State<MyCVPage> {
                       ],
                     ),
                     SizedBox(height: 20),
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.all(8),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
+
+                    // Language Skills
+                    if (isMobile)
+                      Card(
+                        elevation: 3,
+                        margin: EdgeInsets.symmetric(
+                          vertical: 8,
+                          horizontal: 0,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.all(isMobile ? 12 : 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
                                 children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(Icons.language),
-                                      SizedBox(width: 4),
-                                      Text("Language Skills : ",
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold)),
-                                    ],
+                                  Icon(Icons.language, size: 20),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    "Language Skills",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
                                   ),
                                 ],
                               ),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 4),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text(
-                                      "Khmer (Native),"
-                                      " \nEnglish (Good),"
-                                      " \nFrench (Basic)",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
+                              SizedBox(height: 8),
+                              Padding(
+                                padding: EdgeInsets.only(left: 32),
+                                child: Text(
+                                  "• Khmer (Native)\n• English (Good)\n• French (Basic)",
+                                  style: TextStyle(fontSize: 13),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Table(
-                      border: TableBorder.all(),
-                      children: [
-                        TableRow(
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.all(8),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
+                      )
+                    else
+                      Table(
+                        border: TableBorder.all(),
+                        children: [
+                          TableRow(
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.all(12),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.language),
+                                    SizedBox(width: 8),
+                                    Text("Language Skills : ",
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold)),
+                                  ],
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.all(12),
+                                child: Text(
+                                  "Khmer (Native), English (Good), French (Basic)",
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    SizedBox(height: isMobile ? 10 : 15),
+
+                    // Programming Skills
+                    if (isMobile)
+                      Card(
+                        elevation: 3,
+                        margin: EdgeInsets.symmetric(
+                          vertical: 8,
+                          horizontal: 0,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.all(isMobile ? 12 : 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
                                 children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Icon(Icons.computer),
-                                      SizedBox(width: 4),
-                                      Text("Programming : ",
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold)),
-                                    ],
+                                  Icon(Icons.computer, size: 20),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    "Programming",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
                                   ),
                                 ],
                               ),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 4),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text(
-                                      "Flutter/Dart\nJava/JavaFX\nHTML/CSS(Basic)",
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold)),
-                                ],
+                              SizedBox(height: 8),
+                              Padding(
+                                padding: EdgeInsets.only(left: 32),
+                                child: Text(
+                                  "• Flutter/Dart\n• Java/JavaFX\n• HTML/CSS (Basic)",
+                                  style: TextStyle(fontSize: 13),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ],
-                    ),
+                      )
+                    else
+                      Table(
+                        border: TableBorder.all(),
+                        children: [
+                          TableRow(
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.all(12),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.computer),
+                                    SizedBox(width: 8),
+                                    Text("Programming : ",
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold)),
+                                  ],
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.all(12),
+                                child: Text(
+                                  "Flutter/Dart\nJava/JavaFX\nHTML/CSS (Basic)",
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     SizedBox(height: 40),
                   ],
                 ),
               ),
 
               // MY EXPERIENCE SECTION
-
               Container(
                 key: _myExperienceKey,
                 child: Column(
@@ -715,12 +745,13 @@ class _MyCVPageState extends State<MyCVPage> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.work, color: Colors.blue),
+                        Icon(Icons.work,
+                            color: Colors.blue, size: isMobile ? 20 : 24),
                         SizedBox(width: 8),
                         Text(
                           "My experience",
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: isMobile ? 18 : 24,
                             fontWeight: FontWeight.bold,
                             color: Colors.blue,
                           ),
@@ -728,10 +759,16 @@ class _MyCVPageState extends State<MyCVPage> {
                       ],
                     ),
                     SizedBox(height: 20),
+
+                    // Experience 1
                     Card(
                       elevation: 3,
+                      margin: EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: isMobile ? 0 : 0,
+                      ),
                       child: Padding(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.all(isMobile ? 12 : 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -739,40 +776,71 @@ class _MyCVPageState extends State<MyCVPage> {
                               "Mobile App Developer",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                                fontSize: isMobile ? 14 : 16,
                                 color: Colors.blue,
                               ),
                             ),
                             SizedBox(height: 4),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Student Projects, Mini_Projects",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
+                            if (isMobile)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Student Projects, Mini_Projects",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  "2025 - Present",
-                                  style: TextStyle(
-                                    color: Colors.grey[600],
+                                  SizedBox(height: 4),
+                                  Text(
+                                    "2025 - Present",
+                                    style: TextStyle(
+                                      color: Colors.grey[600],
+                                      fontSize: 12,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
+                                ],
+                              )
+                            else
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Student Projects, Mini_Projects",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    "2025 - Present",
+                                    style: TextStyle(
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             SizedBox(height: 8),
                             Text(
-                                "Developed mobile applications using Flutter framework"),
+                              "Developed mobile applications using Flutter framework",
+                              style: TextStyle(fontSize: isMobile ? 13 : 14),
+                            ),
                           ],
                         ),
                       ),
                     ),
                     SizedBox(height: 10),
+
+                    // Experience 2
                     Card(
                       elevation: 3,
+                      margin: EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: isMobile ? 0 : 0,
+                      ),
                       child: Padding(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.all(isMobile ? 12 : 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -780,40 +848,71 @@ class _MyCVPageState extends State<MyCVPage> {
                               "Uniterrupted power supply (UPS) [Internship]",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                                fontSize: isMobile ? 14 : 16,
                                 color: Colors.blue,
                               ),
                             ),
                             SizedBox(height: 4),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "PowerCom Group Co., Ltd",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
+                            if (isMobile)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "PowerCom Group Co., Ltd",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  "06/07-06/10/25",
-                                  style: TextStyle(
-                                    color: Colors.grey[600],
+                                  SizedBox(height: 4),
+                                  Text(
+                                    "06/07-06/10/25",
+                                    style: TextStyle(
+                                      color: Colors.grey[600],
+                                      fontSize: 12,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
+                                ],
+                              )
+                            else
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "PowerCom Group Co., Ltd",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    "06/07-06/10/25",
+                                    style: TextStyle(
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             SizedBox(height: 8),
                             Text(
-                                "Site visit, installation, maintenance, and repair of UPS systems"),
+                              "Site visit, installation, maintenance, and repair of UPS systems",
+                              style: TextStyle(fontSize: isMobile ? 13 : 14),
+                            ),
                           ],
                         ),
                       ),
                     ),
                     SizedBox(height: 10),
+
+                    // Experience 3
                     Card(
                       elevation: 3,
+                      margin: EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: isMobile ? 0 : 0,
+                      ),
                       child: Padding(
-                        padding: EdgeInsets.all(16),
+                        padding: EdgeInsets.all(isMobile ? 12 : 16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -821,31 +920,56 @@ class _MyCVPageState extends State<MyCVPage> {
                               "Java Developer",
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                fontSize: 16,
+                                fontSize: isMobile ? 14 : 16,
                                 color: Colors.blue,
                               ),
                             ),
                             SizedBox(height: 4),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Student Projects",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
+                            if (isMobile)
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "Student Projects",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  "2022 - 2023",
-                                  style: TextStyle(
-                                    color: Colors.grey[600],
+                                  SizedBox(height: 4),
+                                  Text(
+                                    "2022 - 2023",
+                                    style: TextStyle(
+                                      color: Colors.grey[600],
+                                      fontSize: 12,
+                                    ),
                                   ),
-                                ),
-                              ],
-                            ),
+                                ],
+                              )
+                            else
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Student Projects",
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    "2022 - 2023",
+                                    style: TextStyle(
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             SizedBox(height: 8),
                             Text(
-                                "Built applications using JavaFX framework(Employee Management System)"),
+                              "Built applications using JavaFX framework (Employee Management System)",
+                              style: TextStyle(fontSize: isMobile ? 13 : 14),
+                            ),
                           ],
                         ),
                       ),
@@ -855,8 +979,7 @@ class _MyCVPageState extends State<MyCVPage> {
                 ),
               ),
 
-              // Final year project and publication section
-
+              // MY PUBLICATION SECTION
               Container(
                 key: _myPublicationKey,
                 child: Column(
@@ -864,12 +987,13 @@ class _MyCVPageState extends State<MyCVPage> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.book, color: Colors.blue),
+                        Icon(Icons.book,
+                            color: Colors.blue, size: isMobile ? 20 : 24),
                         SizedBox(width: 8),
                         Text(
                           "My publication",
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: isMobile ? 18 : 24,
                             fontWeight: FontWeight.bold,
                             color: Colors.blue,
                           ),
@@ -880,13 +1004,15 @@ class _MyCVPageState extends State<MyCVPage> {
                     Text(
                       "Currently working on research projects in telecommunication and mobile development. "
                       "Expected to publish findings in 2025.",
-                      style: TextStyle(fontSize: 16),
+                      style:
+                          TextStyle(fontSize: _getResponsiveFontSize(context)),
                     ),
                     SizedBox(height: 40),
                   ],
                 ),
               ),
 
+              // MY DISSERTATION SECTION
               Container(
                 key: _myDissertationKey,
                 child: Column(
@@ -894,12 +1020,13 @@ class _MyCVPageState extends State<MyCVPage> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.description, color: Colors.blue),
+                        Icon(Icons.description,
+                            color: Colors.blue, size: isMobile ? 20 : 24),
                         SizedBox(width: 8),
                         Text(
                           "My Dissertation/Final Year Project",
                           style: TextStyle(
-                            fontSize: 24,
+                            fontSize: isMobile ? 18 : 24,
                             fontWeight: FontWeight.bold,
                             color: Colors.blue,
                           ),
@@ -910,281 +1037,250 @@ class _MyCVPageState extends State<MyCVPage> {
                     Text(
                       "Currently in the planning phase for my final year project in Telecommunication "
                       "and Network Engineering at ITC. Expected to begin development in early 2026.",
-                      style: TextStyle(fontSize: 16, height: 1.5),
+                      style:
+                          TextStyle(fontSize: _getResponsiveFontSize(context)),
                     ),
                     SizedBox(height: 40),
                   ],
                 ),
               ),
 
-              // Container(
-              //   key: _otherCertificateKey,
-              //   child: Column(
-              //     crossAxisAlignment: CrossAxisAlignment.start,
-              //     children: [
-              //       Row(
-              //         children: [
-              //           Icon(Icons.card_membership, color: Colors.blue),
-              //           SizedBox(width: 8),
-              //           Text(
-              //             "Other certificate",
-              //             style: TextStyle(
-              //               fontSize: 24,
-              //               fontWeight: FontWeight.bold,
-              //               color: Colors.blue,
-              //             ),
-              //           ),
-              //         ],
-              //       ),
-              //       SizedBox(height: 20),
-              //       Text("Add your certificates here...",
-              //           style: TextStyle(fontSize: 16)),
-              //       SizedBox(height: 40),
-              //     ],
-              //   ),
-              // ),
-
-              // SOCIAL LINKS
-
+              // SOCIAL LINKS SECTION
               Container(
                 key: _myMessageKey,
-                child:
-                    Row(mainAxisAlignment: MainAxisAlignment.start, children: [
-                  Icon(Icons.link, color: Colors.blue),
-                  SizedBox(width: 8),
-                  Text(
-                    "My social links",
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blue,
-                    ),
-                  ),
-                ]),
-              ),
-              SizedBox(height: 20),
-
-// GitHub link
-              GestureDetector(
-                onTap: () async {
-                  final Uri url = Uri.parse('https://github.com/Sithuon');
-                  if (await canLaunchUrl(url)) {
-                    await launchUrl(url);
-                  }
-                },
-                child: Table(
-                  border: TableBorder.all(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TableRow(
+                    Row(
                       children: [
-                        Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.code),
-                              SizedBox(width: 4),
-                              Flexible(
-                                child: Text("GitHub : ",
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.bold)),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.check_circle, color: Colors.green),
-                              SizedBox(width: 8),
-                              Flexible(
-                                child: Text(
-                                  "https://github.com/Sithuon",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.blue,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ),
-                            ],
+                        Icon(Icons.link,
+                            color: Colors.blue, size: isMobile ? 20 : 24),
+                        SizedBox(width: 8),
+                        Text(
+                          "My social links",
+                          style: TextStyle(
+                            fontSize: isMobile ? 18 : 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue,
                           ),
                         ),
                       ],
                     ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 8),
+                    SizedBox(height: 20),
 
-// LinkedIn link
-              GestureDetector(
-                onTap: () async {
-                  final Uri url = Uri.parse(
-                      'https://www.linkedin.com/in/phoeurn-sithuon-5a7941273/');
-                  if (await canLaunchUrl(url)) {
-                    await launchUrl(url);
-                  }
-                },
-                child: Table(
-                  border: TableBorder.all(),
-                  children: [
-                    TableRow(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.business),
-                              SizedBox(width: 4),
-                              Flexible(
-                                child: Text("LinkedIn : ",
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.bold)),
-                              ),
-                            ],
-                          ),
+                    // GitHub link
+                    GestureDetector(
+                      onTap: () async {
+                        final Uri url = Uri.parse('https://github.com/Sithuon');
+                        if (await canLaunchUrl(url)) {
+                          await launchUrl(url);
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(),
+                          borderRadius: BorderRadius.circular(4),
                         ),
-                        Padding(
-                          padding: EdgeInsets.all(8),
+                        margin: EdgeInsets.only(bottom: 8),
+                        child: Padding(
+                          padding: EdgeInsets.all(isMobile ? 10 : 12),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.check_circle, color: Colors.green),
+                              Icon(Icons.code, size: isMobile ? 18 : 20),
                               SizedBox(width: 8),
-                              Flexible(
-                                child: Text(
-                                  "https://www.linkedin.com/in/phoeurn-sithuon-5a7941273/",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.blue,
-                                    decoration: TextDecoration.underline,
-                                  ),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "GitHub",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: isMobile ? 14 : 16,
+                                      ),
+                                    ),
+                                    SizedBox(height: 2),
+                                    Text(
+                                      "https://github.com/Sithuon",
+                                      style: TextStyle(
+                                        color: Colors.blue,
+                                        fontSize: isMobile ? 12 : 14,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
                                 ),
                               ),
+                              Icon(Icons.open_in_new,
+                                  size: 16, color: Colors.blue),
                             ],
                           ),
                         ),
-                      ],
+                      ),
+                    ),
+
+                    // LinkedIn link
+                    GestureDetector(
+                      onTap: () async {
+                        final Uri url = Uri.parse(
+                            'https://www.linkedin.com/in/phoeurn-sithuon-5a7941273/');
+                        if (await canLaunchUrl(url)) {
+                          await launchUrl(url);
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        margin: EdgeInsets.only(bottom: 8),
+                        child: Padding(
+                          padding: EdgeInsets.all(isMobile ? 10 : 12),
+                          child: Row(
+                            children: [
+                              Icon(Icons.business, size: isMobile ? 18 : 20),
+                              SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "LinkedIn",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: isMobile ? 14 : 16,
+                                      ),
+                                    ),
+                                    SizedBox(height: 2),
+                                    Text(
+                                      "https://linkedin.com/in/phoeurn-sithuon",
+                                      style: TextStyle(
+                                        color: Colors.blue,
+                                        fontSize: isMobile ? 12 : 14,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(Icons.open_in_new,
+                                  size: 16, color: Colors.blue),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // Facebook link
+                    GestureDetector(
+                      onTap: () async {
+                        final Uri url = Uri.parse(
+                            'https://web.facebook.com/sithounphoeurn');
+                        if (await canLaunchUrl(url)) {
+                          await launchUrl(url);
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        margin: EdgeInsets.only(bottom: 8),
+                        child: Padding(
+                          padding: EdgeInsets.all(isMobile ? 10 : 12),
+                          child: Row(
+                            children: [
+                              Icon(Icons.facebook, size: isMobile ? 18 : 20),
+                              SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Facebook",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: isMobile ? 14 : 16,
+                                      ),
+                                    ),
+                                    SizedBox(height: 2),
+                                    Text(
+                                      "https://facebook.com/sithounphoeurn",
+                                      style: TextStyle(
+                                        color: Colors.blue,
+                                        fontSize: isMobile ? 12 : 14,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(Icons.open_in_new,
+                                  size: 16, color: Colors.blue),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    // Telegram link
+                    GestureDetector(
+                      onTap: () async {
+                        final Uri url =
+                            Uri.parse('https://t.me/Phoeurnsithuon');
+                        if (await canLaunchUrl(url)) {
+                          await launchUrl(url);
+                        }
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        margin: EdgeInsets.only(bottom: 8),
+                        child: Padding(
+                          padding: EdgeInsets.all(isMobile ? 10 : 12),
+                          child: Row(
+                            children: [
+                              Icon(Icons.telegram, size: isMobile ? 18 : 20),
+                              SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Telegram",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: isMobile ? 14 : 16,
+                                      ),
+                                    ),
+                                    SizedBox(height: 2),
+                                    Text(
+                                      "https://t.me/Phoeurnsithuon",
+                                      style: TextStyle(
+                                        color: Colors.blue,
+                                        fontSize: isMobile ? 12 : 14,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(Icons.open_in_new,
+                                  size: 16, color: Colors.blue),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 8),
-
-// Facebook link
-              GestureDetector(
-                onTap: () async {
-                  final Uri url =
-                      Uri.parse('https://web.facebook.com/sithounphoeurn');
-                  if (await canLaunchUrl(url)) {
-                    await launchUrl(url);
-                  }
-                },
-                child: Table(
-                  border: TableBorder.all(),
-                  children: [
-                    TableRow(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.facebook),
-                              SizedBox(width: 4),
-                              Flexible(
-                                child: Text("Facebook : ",
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.bold)),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.check_circle, color: Colors.green),
-                              SizedBox(width: 8),
-                              Flexible(
-                                child: Text(
-                                  "https://web.facebook.com/sithounphoeurn",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.blue,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 8),
-
-// Telegram link
-              GestureDetector(
-                onTap: () async {
-                  final Uri url = Uri.parse('https://t.me/Phoeurnsithuon');
-                  if (await canLaunchUrl(url)) {
-                    await launchUrl(url);
-                  }
-                },
-                child: Table(
-                  border: TableBorder.all(),
-                  children: [
-                    TableRow(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.telegram),
-                              SizedBox(width: 4),
-                              Flexible(
-                                child: Text("Telegram : ",
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.bold)),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.check_circle, color: Colors.green),
-                              SizedBox(width: 8),
-                              Flexible(
-                                child: Text(
-                                  "https://t.me/Phoeurnsithuon",
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.blue,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 40),
             ],
           ),
         ),
