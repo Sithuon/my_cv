@@ -242,18 +242,48 @@ class _MyCVPageState extends State<MyCVPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Introduction
-              Container(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  "Currently studying 4th year in department of Telecommunication"
-                  " and Network Engineering at Institute of Technology of Cambodia."
-                  " Experienced in font_end and back_end development using javafx framework"
-                  " and java programming language, Mobile Application development by using Flutter. "
-                  "Skilled in building responsive and user-friendly mobile applications."
-                  " Strong problem-solving abilities and a passion for learning new technologies.",
-                  style: TextStyle(fontSize: _getResponsiveFontSize(context)),
-                  textAlign: TextAlign.justify,
+              // Introduction - IMPROVED VERSION
+              Card(
+                elevation: 2,
+                margin: EdgeInsets.only(bottom: isMobile ? 16 : 20),
+                child: Padding(
+                  padding: EdgeInsets.all(isMobile ? 12 : 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (!isMobile)
+                        Row(
+                          children: [
+                            Icon(Icons.person_pin,
+                                color: Colors.blue, size: 24),
+                            SizedBox(width: 8),
+                            Text(
+                              "Professional Summary",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.blue,
+                              ),
+                            ),
+                          ],
+                        ),
+                      if (!isMobile) SizedBox(height: 8),
+                      Text(
+                        "Currently studying 4th year in department of Telecommunication "
+                        "and Network Engineering at Institute of Technology of Cambodia. "
+                        "Experienced in front-end and back-end development using JavaFX framework "
+                        "and Java programming language, Mobile Application development using Flutter. "
+                        "Skilled in building responsive and user-friendly mobile applications. "
+                        "Strong problem-solving abilities and a passion for learning new technologies.",
+                        style: TextStyle(
+                          fontSize: _getResponsiveFontSize(context),
+                          height: 1.5,
+                        ),
+                        textAlign:
+                            isMobile ? TextAlign.left : TextAlign.justify,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               SizedBox(height: isMobile ? 16 : 20),
