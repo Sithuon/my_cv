@@ -1,0 +1,10 @@
+^C:\USERS\ASUS\DESKTOP\MY_CV\BUILD\WINDOWS\X64\CMAKEFILES\17EBF1B921A21FC18EA96D069626AD86\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files (x86)\Microsoft Visual Studio\18\Insiders\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/ASUS/Desktop/my_cv/windows -BC:/Users/ASUS/Desktop/my_cv/build/windows/x64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/ASUS/Desktop/my_cv/build/windows/x64/project1_cv.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

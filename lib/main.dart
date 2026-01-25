@@ -33,7 +33,7 @@ class MyCVPage extends StatefulWidget {
 }
 
 class _MyCVPageState extends State<MyCVPage> {
-  final phoeurnsithuon = AssetImage("assets/PhoeurnSithuon_photo.png");
+  final phoeurnsithuon = AssetImage("PhoeurnSithuon_photo.png");
 
   // Keys for different sections
   final GlobalKey _myInformationKey = GlobalKey();
