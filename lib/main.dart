@@ -34,7 +34,7 @@ class MyCVPage extends StatefulWidget {
 }
 
 class _MyCVPageState extends State<MyCVPage> {
-  final phoeurnsithuon = AssetImage("PhoeurnSithuon_photo.png");
+  final phoeurnsithuon = AssetImage("assets/PhoeurnSithuon_photo.png");
 
   // Keys for different sections
   final GlobalKey _myInformationKey = GlobalKey();
@@ -44,6 +44,7 @@ class _MyCVPageState extends State<MyCVPage> {
   final GlobalKey _mySkillKey = GlobalKey();
   final GlobalKey _myExperienceKey = GlobalKey();
   final GlobalKey _myMessageKey = GlobalKey();
+  final GlobalKey _myReferenceKey = GlobalKey();
 
   // Check if screen is mobile (width < 600px)
   bool get isMobile {
@@ -234,6 +235,14 @@ class _MyCVPageState extends State<MyCVPage> {
                 _scrollToSection(_myMessageKey);
               },
             ),
+            ListTile(
+              title: Text("Reference"),
+              leading: Icon(Icons.person),
+              onTap: () {
+                Navigator.pop(context);
+                _scrollToSection(_myReferenceKey);
+              },
+            ),
           ],
         ),
       ),
@@ -282,12 +291,10 @@ class _MyCVPageState extends State<MyCVPage> {
                           ),
                         if (!isMobile) SizedBox(height: 8),
                         Text(
-                          "Currently studying 4th year in department of Telecommunication "
-                          "and Network Engineering at Institute of Technology of Cambodia. "
-                          "Experienced in front-end and back-end development using JavaFX framework "
-                          "and Java programming language, Mobile Application development using Flutter. "
-                          "Skilled in building responsive and user-friendly mobile applications. "
-                          "Strong problem-solving abilities and a passion for learning new technologies.",
+                          "Final-year Telecommunication and Network Engineering student at the Institute of Technology of Cambodia (ITC), completing Year 5 in February 2027 and graduating in 2027. "
+                          "Hands-on experience designing and configuring enterprise networks (VLAN, OSPF, ACL, DHCP) in Cisco Packet Tracer, with a strong base in wireless communications, switching and routing theory. "
+                          "Completed 3-month internship at Powercom Group Co., Ltd in UPS maintenance and technical reporting. "
+                          "Quick learner who writes clear technical reports and works well in a team.",
                           style: TextStyle(
                             fontSize: _getResponsiveFontSize(context),
                             height: 1.5,
@@ -353,16 +360,22 @@ class _MyCVPageState extends State<MyCVPage> {
                                 Icons.person, "Name", "Phoeurn Sithuon"),
                             Divider(),
                             _buildMobileInfoRow(
-                                Icons.cake, "Date of Birth", "**/**/2004"),
+                                Icons.cake, "Date of Birth", "03 September 2004"),
                             Divider(),
                             _buildMobileInfoRow(Icons.location_city, "Address",
-                                "7 Maraka, Phnom Penh, Cambodia"),
+                                "Oukrouch Village, Boeung Roeng Commune, Komrieng District, Battambang Province"),
                             Divider(),
                             _buildMobileInfoRow(
                                 Icons.phone, "Phone", "+855 88 31 52 641"),
                             Divider(),
                             _buildMobileInfoRow(Icons.email, "Email",
-                                "sithuonphoeurn@gmail.com"),
+                                "phoeurnsithuon@gmail.com"),
+                            Divider(),
+                            _buildMobileInfoRow(Icons.person, "Gender", "Male"),
+                            Divider(),
+                            _buildMobileInfoRow(Icons.flag, "Nationality", "Khmer"),
+                            Divider(),
+                            _buildMobileInfoRow(Icons.favorite, "Marital Status", "Single"),
                           ],
                         )
                       else
@@ -372,16 +385,22 @@ class _MyCVPageState extends State<MyCVPage> {
                                 Icons.person, "Name : ", "Phoeurn Sithuon"),
                             SizedBox(height: 8),
                             _buildDesktopTableRow(
-                                Icons.cake, "Date of Birth : ", "**/**/2004"),
+                                Icons.cake, "Date of Birth : ", "03 September 2004"),
                             SizedBox(height: 8),
                             _buildDesktopTableRow(Icons.location_city,
-                                "Address : ", "7 Maraka, Phnom Penh, Cambodia"),
+                                "Address : ", "Oukrouch Village, Boeung Roeng Commune, Komrieng District, Battambang Province"),
                             SizedBox(height: 8),
                             _buildDesktopTableRow(Icons.phone,
                                 "Phone Number : ", "+855 88 31 52 641"),
                             SizedBox(height: 8),
                             _buildDesktopTableRow(Icons.email, "Email : ",
-                                "sithuonphoeurn@gmail.com"),
+                                "phoeurnsithuon@gmail.com"),
+                            SizedBox(height: 8),
+                            _buildDesktopTableRow(Icons.person, "Gender : ", "Male"),
+                            SizedBox(height: 8),
+                            _buildDesktopTableRow(Icons.flag, "Nationality : ", "Khmer"),
+                            SizedBox(height: 8),
+                            _buildDesktopTableRow(Icons.favorite, "Marital Status : ", "Single"),
                           ],
                         ),
 
@@ -467,7 +486,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 ),
                               SizedBox(height: 8),
                               Text(
-                                "Bachelor of Engineering in Telecommunication and Network Engineering",
+                                "Telecommunication and Network Engineering — Year 5, completing February 2027\nRelevant courses: Wireless Communications, Information Theory, Network Security, IoT, Optical Communication, Routing and Switching",
                                 style: TextStyle(fontSize: isMobile ? 13 : 14),
                               ),
                             ],
@@ -530,7 +549,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 ),
                               SizedBox(height: 8),
                               Text(
-                                "Graphic Designer ==> (Photoshop, Illustrator tools training)",
+                                "Completed Microsoft Word, Excel & PowerPoint course",
                                 style: TextStyle(fontSize: isMobile ? 13 : 14),
                               ),
                             ],
@@ -655,7 +674,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 Padding(
                                   padding: EdgeInsets.only(left: 32),
                                   child: Text(
-                                    "• Khmer (Native)\n• English (Good)\n• French (Basic)",
+                                    "• Khmer (Native)\n• English (Intermediate - A2)",
                                     style: TextStyle(fontSize: 13),
                                   ),
                                 ),
@@ -685,7 +704,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 Padding(
                                   padding: EdgeInsets.all(12),
                                   child: Text(
-                                    "Khmer (Native), English (Good), French (Basic)",
+                                    "Khmer (Native), English (Intermediate - A2)",
                                     style:
                                         TextStyle(fontWeight: FontWeight.bold),
                                   ),
@@ -723,7 +742,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 Padding(
                                   padding: EdgeInsets.only(left: 32),
                                   child: Text(
-                                    "• Flutter/Dart\n• Java/JavaFX\n• HTML/CSS (Basic)",
+                                    "• Networking: VLANs, Inter-VLAN Routing, VLSM, OSPF, DHCP, DNS, ACLs\n• Tools: Cisco Packet Tracer\n• Programming: Flutter/Dart, ESP32 microcontroller basics\n• Design: Adobe Photoshop, Microsoft Office",
                                     style: TextStyle(fontSize: 13),
                                   ),
                                 ),
@@ -753,7 +772,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 Padding(
                                   padding: EdgeInsets.all(12),
                                   child: Text(
-                                    "Flutter/Dart\nJava/JavaFX\nHTML/CSS (Basic)",
+                                    "Networking: VLANs, Inter-VLAN Routing, VLSM, OSPF, DHCP, DNS, ACLs\nTools: Cisco Packet Tracer\nProgramming: Flutter/Dart, ESP32 microcontroller basics\nDesign: Adobe Photoshop, Microsoft Office",
                                     style:
                                         TextStyle(fontWeight: FontWeight.bold),
                                   ),
@@ -850,7 +869,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 ),
                               SizedBox(height: 8),
                               Text(
-                                "Developed mobile applications using Flutter framework",
+                                "Designed and built a two-site enterprise network (HQ and Branch) in Cisco Packet Tracer using VLANs, VLSM subnetting, OSPF routing, HSRP backup, DHCP, DNS, and ACLs. Wrote full technical report on network design and CLI configurations.",
                                 style: TextStyle(fontSize: isMobile ? 13 : 14),
                               ),
                             ],
@@ -869,7 +888,7 @@ class _MyCVPageState extends State<MyCVPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Uninterrupted power supply (UPS) [Internship]",
+                                "Intern, UPS Team — Powercom Group Co., Ltd",
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: isMobile ? 14 : 16,
@@ -882,15 +901,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "PowerCom Group Co., Ltd",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                    SizedBox(height: 4),
-                                    Text(
-                                      "06/07-06/10/25",
+                                      "07 July 2025 – 06 October 2025 (3 months)",
                                       style: TextStyle(
                                         color: Colors.grey[600],
                                         fontSize: 12,
@@ -904,13 +915,13 @@ class _MyCVPageState extends State<MyCVPage> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "PowerCom Group Co., Ltd",
+                                      "Powercom Group Co., Ltd",
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                     Text(
-                                      "06/07-06/10/25",
+                                      "07 July 2025 – 06 October 2025 (3 months)",
                                       style: TextStyle(
                                         color: Colors.grey[600],
                                       ),
@@ -919,7 +930,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 ),
                               SizedBox(height: 8),
                               Text(
-                                "Site visit, installation, maintenance, and repair of UPS systems",
+                                "• Joined senior technicians on client-site preventive maintenance of UPS systems at banks and network buildings\n• Checked UPS input/output voltage, current, frequency, and battery status; recorded readings in service reports\n• Helped replace UPS batteries (safe disconnecting, correct wiring, testing) and assisted with rectifier installation\n• Measured battery voltage with multimeter and Hioki digital insulation tester; supported testing/cleaning of UPS parts\n• Wrote technical internship report covering maintenance steps, test results, and lessons learned",
                                 style: TextStyle(fontSize: isMobile ? 13 : 14),
                               ),
                             ],
@@ -938,7 +949,7 @@ class _MyCVPageState extends State<MyCVPage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Java Developer",
+                                "Volunteer Football Coach",
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: isMobile ? 14 : 16,
@@ -951,7 +962,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Student Projects",
+                                      "Community Service",
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 13,
@@ -959,7 +970,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                     ),
                                     SizedBox(height: 4),
                                     Text(
-                                      "2022 - 2023",
+                                      "Ongoing",
                                       style: TextStyle(
                                         color: Colors.grey[600],
                                         fontSize: 12,
@@ -973,13 +984,13 @@ class _MyCVPageState extends State<MyCVPage> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "Student Projects",
+                                      "Community Service",
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                     Text(
-                                      "2022 - 2023",
+                                      "Ongoing",
                                       style: TextStyle(
                                         color: Colors.grey[600],
                                       ),
@@ -988,7 +999,7 @@ class _MyCVPageState extends State<MyCVPage> {
                                 ),
                               SizedBox(height: 8),
                               Text(
-                                "Built applications using JavaFX framework (Employee Management System)",
+                                "Teaching football fundamentals to children; developing leadership, communication, and teamwork skills through sports coaching.",
                                 style: TextStyle(fontSize: isMobile ? 13 : 14),
                               ),
                             ],
@@ -1023,8 +1034,7 @@ class _MyCVPageState extends State<MyCVPage> {
                       ),
                       SizedBox(height: 20),
                       Text(
-                        "Currently working on research projects in telecommunication and mobile development. "
-                        "Expected to publish findings in 2025.",
+                        "• Enterprise Network Design Project — Two-Site Network (HQ and Branch): Designed and built a network for two sites in Cisco Packet Tracer using VLANs, VLSM subnetting, OSPF routing, HSRP backup, DHCP, DNS, and ACLs. Wrote a full technical report explaining the network design, layout, and CLI settings.\n• Technical Internship Report: \"Uninterruptible Power Supply\" — covering UPS maintenance steps, test results, and lessons learned from 3-month internship at Powercom Group.\n• Delivered class presentations on networking and technical topics.",
                         style: TextStyle(
                             fontSize: _getResponsiveFontSize(context)),
                       ),
@@ -1056,8 +1066,9 @@ class _MyCVPageState extends State<MyCVPage> {
                       ),
                       SizedBox(height: 20),
                       Text(
-                        "Currently in the planning phase for my final year project in Telecommunication "
-                        "and Network Engineering at ITC. Expected to begin development in early 2026.",
+                        "Final year project in Telecommunication and Network Engineering at ITC — currently in planning phase. "
+                        "Expected to focus on network design, wireless communications, or IoT applications. "
+                        "Development to begin in early 2026, completion by February 2027.",
                         style: TextStyle(
                             fontSize: _getResponsiveFontSize(context)),
                       ),
@@ -1301,6 +1312,100 @@ class _MyCVPageState extends State<MyCVPage> {
                                     size: 16, color: Colors.blue),
                               ],
                             ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // REFERENCE SECTION
+                Container(
+                  key: _myReferenceKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.person,
+                              color: Colors.blue, size: isMobile ? 20 : 24),
+                          SizedBox(width: 8),
+                          Text(
+                            "Reference",
+                            style: TextStyle(
+                              fontSize: isMobile ? 18 : 24,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 20),
+                      Card(
+                        elevation: 3,
+                        margin: EdgeInsets.symmetric(vertical: 8),
+                        child: Padding(
+                          padding: EdgeInsets.all(isMobile ? 12 : 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Dr. Sreng Sokchenda",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: isMobile ? 14 : 16,
+                                  color: Colors.blue,
+                                ),
+                              ),
+                              SizedBox(height: 8),
+                              if (isMobile)
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Head of Department – Telecommunication and Network Engineering",
+                                      style: TextStyle(fontSize: 13),
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      "Institute of Technology of Cambodia",
+                                      style: TextStyle(fontSize: 13),
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      "+855 12 407 910",
+                                      style: TextStyle(fontSize: 13),
+                                    ),
+                                    SizedBox(height: 4),
+                                    Text(
+                                      "sokchenda@itc.edu.kh",
+                                      style: TextStyle(fontSize: 13),
+                                    ),
+                                  ],
+                                )
+                              else
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Head of Department – Telecommunication and Network Engineering, Institute of Technology of Cambodia",
+                                      style: TextStyle(fontSize: 14),
+                                    ),
+                                    SizedBox(height: 4),
+                                    Row(
+                                      children: [
+                                        Icon(Icons.phone, size: 16),
+                                        SizedBox(width: 8),
+                                        Text("+855 12 407 910", style: TextStyle(fontSize: 14)),
+                                        SizedBox(width: 16),
+                                        Icon(Icons.email, size: 16),
+                                        SizedBox(width: 8),
+                                        Text("sokchenda@itc.edu.kh", style: TextStyle(fontSize: 14)),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                            ],
                           ),
                         ),
                       ),
